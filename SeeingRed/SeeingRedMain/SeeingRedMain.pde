@@ -4,12 +4,15 @@
 Player player;
 eCircle tempCircle; // placeholder until enemy manager is made
 eTriangle tempTriangle; // placeholder until manager is made
+eRectangle tempRect; // placeholder until manager is made
 
 void setup(){
   size(1300,450);
   player = new Player();
+  
   tempCircle = new eCircle();
   tempTriangle = new eTriangle();
+  tempRect = new eRectangle();
 }
 
 void draw(){
@@ -30,6 +33,12 @@ void draw(){
   tempTriangle.drawTriangle();
   tempTriangle.moveTriangle();
   if (tempTriangle.hitPlayer(player.position.x,player.position.y,player.size)) {
+    player.healthPoints -= 1;
+  }
+  
+  tempRect.drawRectangle();
+  tempRect.moveRectangle();
+  if (tempRect.hitPlayer(player.position.x,player.position.y,player.size)) {
     player.healthPoints -= 1;
   }
   
