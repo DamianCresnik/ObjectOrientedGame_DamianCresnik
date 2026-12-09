@@ -1,4 +1,5 @@
 // The player Object
+<<<<<<< HEAD
 class Player {
   PVector position;
   float size;
@@ -30,3 +31,5 @@ class Player {
     position.y = mouseY;
   }
 }
+=======
+>>>>>>> 9e1c6eebeb0b0646b0789dfff6d500097ee90f68

@@ -1,4 +1,5 @@
 // Main file for the seeing red game
+<<<<<<< HEAD
 
 Player player;
 
@@ -13,3 +14,5 @@ void draw(){
   player.movePlayer();
   player.drawPlayer();
 }
+=======
+>>>>>>> 9e1c6eebeb0b0646b0789dfff6d500097ee90f68
