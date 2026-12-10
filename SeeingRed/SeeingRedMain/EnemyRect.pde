@@ -27,8 +27,11 @@ class eRectangle {
   }
   
   // Checks if player hit enemy, reduces returns true if so
-  boolean hitPlayer(float plX, float plY, float plR){
-    float distance = dist(position.x,position.y,plX,plY);
-    distance = constrain();
-    return distance < (plX);
+  boolean hitPlayer(float plR){
+    if ((mouseX-(plR/2)) <= (position.x+(size.x/2)) && (mouseX+(plR/2)) >= (position.x-(size.x/2)) && (mouseY-(plR/2)) <= (position.y+(size.y/2)) && (mouseY+(plR/2)) >= (position.y-(size.y/2))) {
+      return true;
+    }
+    return false;
+  }
 }
+  
