@@ -29,26 +29,38 @@ void draw(){
   tempCircle.drawCircle();
   tempCircle.moveCircle();
   if (tempCircle.hitPlayer(player.position.x,player.position.y,player.size)) {
-    player.healthPoints -= 1;
+    if (player.canBeDamaged()){
+      player.curHp -= 1;
+    }
   }
+  player.checkHp();
   
   tempTriangle.drawTriangle();
   tempTriangle.moveTriangle();
   if (tempTriangle.hitPlayer(player.position.x,player.position.y,player.size)) {
-    player.healthPoints -= 1;
+    if (player.canBeDamaged()){
+      player.curHp -= 1;
+    }
   }
+  player.checkHp();
   
   tempRect.drawRectangle();
   tempRect.moveRectangle();
   if (tempRect.hitPlayer(player.size)) {
-    player.healthPoints -= 1;
+    if (player.canBeDamaged()){
+      player.curHp -= 1;
+    }
   }
+  player.checkHp();
   
   tempStar.changeColor();
   tempStar.drawStar();
   tempStar.moveStar();
   tempStar.explodeCheck();
   if (tempStar.hitPlayer(player.position.x,player.position.y,player.size)) {
-    player.healthPoints -= 1;
+    if (player.canBeDamaged()){
+      player.curHp -= 1;
+    }
   }
+  player.checkHp();
 }
