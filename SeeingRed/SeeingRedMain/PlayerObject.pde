@@ -96,13 +96,10 @@ class Player {
     return true;
   }
   
-  void isPlayerDead(){
+  boolean isPlayerDead(){
     if (curHp <= 0){
-        isDead = true;
+        return true;
     }
-    
-    if (isDead == true) {
-      exit();
-    }
+    return false;
   }
 }

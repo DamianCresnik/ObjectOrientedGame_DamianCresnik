@@ -1,5 +1,5 @@
 // Main file for the seeing red game
-
+ScoreBoard scoreboard;
 
 Player player;
 eCircle tempCircle; // placeholder until enemy manager is made
@@ -7,9 +7,11 @@ eTriangle tempTriangle; // placeholder until manager is made
 eRectangle tempRect; // placeholder until manager is made
 eStar tempStar; // placeholder until manager is made
 
+// commit test
 void setup(){
   size(1300,450);
   player = new Player();
+  scoreboard = new ScoreBoard();
   
   tempCircle = new eCircle();
   tempTriangle = new eTriangle();
@@ -63,4 +65,15 @@ void draw(){
     }
   }
   player.checkHp();
+  
+  if (player.isPlayerDead()) {
+    scoreboard.scoreOn = true;
+    scoreboard.drawScoreboard();
+  }
 }
+
+void keyPressed(){
+    if (key == 'q' && scoreboard.scoreOn == true) {
+      scoreboard.quitProgram();
+    }
+  }
