@@ -2,10 +2,7 @@
 ScoreBoard scoreboard;
 
 Player player;
-eCircle tempCircle; // placeholder until enemy manager is made
-eTriangle tempTriangle; // placeholder until manager is made
-eRectangle tempRect; // placeholder until manager is made
-eStar tempStar; // placeholder until manager is made
+EnemyManager enemyManager;
 
 // commit test
 void setup(){
@@ -13,10 +10,7 @@ void setup(){
   player = new Player();
   scoreboard = new ScoreBoard();
   
-  tempCircle = new eCircle();
-  tempTriangle = new eTriangle();
-  tempRect = new eRectangle();
-  tempStar = new eStar();
+  enemyManager = new EnemyManager();
 }
 
 void draw(){
@@ -27,43 +21,7 @@ void draw(){
   player.drawPlayerHP();
   player.isPlayerDead();
   
-  // placeholder testing for enemies
-  tempCircle.drawCircle();
-  tempCircle.moveCircle();
-  if (tempCircle.hitPlayer(player.position.x,player.position.y,player.size)) {
-    if (player.canBeDamaged()){
-      player.curHp -= 1;
-    }
-  }
-  player.checkHp();
   
-  tempTriangle.drawTriangle();
-  tempTriangle.moveTriangle();
-  if (tempTriangle.hitPlayer(player.position.x,player.position.y,player.size)) {
-    if (player.canBeDamaged()){
-      player.curHp -= 1;
-    }
-  }
-  player.checkHp();
-  
-  tempRect.drawRectangle();
-  tempRect.moveRectangle();
-  if (tempRect.hitPlayer(player.size)) {
-    if (player.canBeDamaged()){
-      player.curHp -= 1;
-    }
-  }
-  player.checkHp();
-  
-  tempStar.changeColor();
-  tempStar.drawStar();
-  tempStar.moveStar();
-  tempStar.explodeCheck();
-  if (tempStar.hitPlayer(player.position.x,player.position.y,player.size)) {
-    if (player.canBeDamaged()){
-      player.curHp -= 1;
-    }
-  }
   player.checkHp();
   
   if (player.isPlayerDead()) {
